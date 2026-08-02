@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('支付成功')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container narrow center">
+    <div class="state-box">
+        <div class="state-icon ok">✔</div>
+        <h1>支付成功</h1>
+        <p>
+            订单 <strong th:text="${order.orderNo}">SO...</strong>
+            已支付 <span class="price" th:text="'¥' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}">¥0.00</span>
+            <span th:if="${order.payMethod}" th:text="'（' + ${order.payMethod} + '）'">（支付方式）</span>
+        </p>
+        <p th:if="${order.payBank}" class="muted"
+           th:text="'通过 ' + ${order.payBank} + '（尾号 ' + ${order.payCardTail} + '）完成扣款'">支付账户</p>
+        <div class="actions center">
+            <a class="btn btn-primary" th:href="@{'/order/' + ${order.orderNo}}">查看订单</a>
+            <a class="btn btn-outline" th:href="@{/}">继续购物</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>
